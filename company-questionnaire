@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coyly Oil - Продавец-консультант</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a3c27, #2d6b45);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: #1a3c27;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4CAF50;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a3c27;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background-color: #e8f5e8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d6b45;
+            font-weight: bold;
+            border: 2px dashed #4CAF50;
+        }
+
+        .values {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            width: 250px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 4px solid #4CAF50;
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1a3c27;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #4CAF50;
+        }
+
+        .telegram-link {
+            background-color: #0088cc;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .telegram-link:hover {
+            background-color: #0077b3;
+        }
+
+        footer {
+            background-color: #1a3c27;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">COYLY OIL</div>
+            <h1>Добро пожаловать в Coyly Oil!</h1>
+            <p>Мы - ведущая компания в сфере продаж качественных масел и автохимии. Присоединяйтесь к нашей команде профессионалов!</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#values">Наши преимущества</a></li>
+                <li><a href="#form">Вакансия</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О компании Coyly Oil</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Coyly Oil - это динамично развивающаяся компания, специализирующаяся на продаже высококачественных моторных масел, смазочных материалов и автохимии.</p>
+                    <p>Мы работаем на рынке более 5 лет и заслужили доверие тысяч клиентов благодаря качественной продукции и профессиональному сервису.</p>
+                    <p>Наша миссия - обеспечивать автовладельцев лучшими смазочными материалами, которые продлевают срок службы двигателей и улучшают performance автомобилей.</p>
+                    <p>Присоединяясь к нашей команде, вы становитесь частью стабильной компании с перспективами карьерного роста и профессионального развития.</p>
+                </div>
+                <div class="about-image">
+                    [Логотип Coyly Oil]
+                    <!-- Для добавления фото замените этот блок на:
+                    <img src="coyly-oil-logo.jpg" alt="Coyly Oil" style="max-width: 100%; border-radius: 10px;">
+                    -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="values" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Почему стоит работать у нас?</h2>
+            <div class="values">
+                <div class="value-card">
+                    <i>💰</i>
+                    <h3>Конкурентная зарплата</h3>
+                    <p>Достойная оплата труда + бонусы за продажи</p>
+                </div>
+                <div class="value-card">
+                    <i>📈</i>
+                    <h3>Карьерный рост</h3>
+                    <p>Возможность профессионального развития до старшего продавца и управляющего</p>
+                </div>
+                <div class="value-card">
+                    <i>🏢</i>
+                    <h3>Стабильность</h3>
+                    <p>Работа в устойчивой компании с перспективой долгосрочного сотрудничества</p>
+                </div>
+                <div class="value-card">
+                    <i>🎓</i>
+                    <h3>Обучение</h3>
+                    <p>Полное обучение продукции и техникам продаж за счет компании</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form">
+        <div class="container">
+            <h2 class="section-title">Вакансия: Продавец-консультант</h2>
+            <div class="form-container">
+                <form id="application-form">
+                    <div class="form-group">
+                        <label for="fullname">ФИО <span class="required">*</span></label>
+                        <input type="text" id="fullname" name="fullname" required placeholder="Иванов Иван Иванович">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Электронная почта <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Должность</label>
+                        <select id="position" name="position" disabled style="background-color: #f0f0f0;">
+                            <option value="sales" selected>Продавец-консультант</option>
+                        </select>
+                        <small style="color: #666; display: block; margin-top: 5px;">В данный момент открыта только эта вакансия</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Опыт работы в продажах (лет)</label>
+                        <input type="number" id="experience" name="experience" min="0" max="50" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Образование</label>
+                        <input type="text" id="education" name="education" placeholder="Среднее специальное / Высшее">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Навыки и качества</label>
+                        <textarea id="skills" name="skills" placeholder="Коммуникабельность, стрессоустойчивость, желание работать в продажах..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivation">Почему вы хотите работать продавцом-консультантом в Coyly Oil?</label>
+                        <textarea id="motivation" name="motivation" placeholder="Расскажите о вашей мотивации работать именно в нашей компании..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Ожидания по заработной плате</label>
+                        <input type="text" id="salary" name="salary" placeholder="от 40 000 рублей">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startdate">Когда можете приступить к работе?</label>
+                        <input type="date" id="startdate" name="startdate">
+                    </div>
+
+                    <button type="submit" class="btn">Отправить анкету</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i>📍</i>
+                    <div>
+                        <h3>Адрес офиса</h3>
+                        <p>г. Москва, ул. Автомобильная, д. 15</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i>📞</i>
+                    <div>
+                        <h3>Телефон для связи</h3>
+                        <p>+7 (495) 123-45-67</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i>✉️</i>
+                    <div>
+                        <h3>Email</h3>
+                        <p>hr@coylyoil.ru</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i>📱</i>
+                    <div>
+                        <h3>Telegram канал</h3>
+                        <a href="https://t.me/coylyoil24" class="telegram-link" target="_blank">
+                            📢 @coylyoil24
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Coyly Oil. Все права защищены.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Качественные масла и автохимия для вашего автомобиля</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('application-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = {
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                position: document.getElementById('position').value,
+                experience: document.getElementById('experience').value,
+                education: document.getElementById('education').value,
+                skills: document.getElementById('skills').value,
+                motivation: document.getElementById('motivation').value,
+                salary: document.getElementById('salary').value,
+                startdate: document.getElementById('startdate').value
+            };
+            
+            // В реальном приложении здесь был бы код для отправки данных на сервер
+            console.log('Данные анкеты:', formData);
+            
+            alert('Спасибо! Ваша анкета на должность продавца-консультанта отправлена. Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Устанавливаем минимальную дату для поля "Когда можете приступить"
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('startdate').min = today;
+    </script>
+</body>
+</html>
+
+ "Add company questionnaire website"
